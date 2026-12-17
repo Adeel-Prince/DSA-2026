@@ -50,3 +50,48 @@ console.log(findPages(arr, k));
 // Space complexity of it: O(1);
 
 // ==============================================================================
+// Problem: Capacity To Ship Packages Within D Days?
+// A conveyor belt has packages that must be shipped from one port to another within days days.
+
+// The ith package on the conveyor belt has a weight of weights[i]. Each day, we load the ship with packages on the conveyor belt (in the order given by weights). We may not load more weight than the maximum weight capacity of the ship.
+
+// Return the least weight capacity of the ship that will result in all the packages on the conveyor belt being shipped within days days.
+
+// Solution;
+function shipWithinDays(weights, days) {
+  let left = Math.max(...weights);
+  let right = weights.reduce((sum, w) => sum + w, 0);
+
+  let canShip = (capacity) => {
+    let daysNedeed = 1;
+    let currentLoad = 0;
+
+    for (let weight of weights) {
+      if (currentLoad + weight > capacity) {
+        daysNedeed++;
+        currentLoad = weight;
+      } else {
+        currentLoad += weight;
+      }
+    }
+    return daysNedeed <= days;
+  };
+  while (left < right) {
+    let mid = Math.floor((left + right) / 2);
+
+    if (canShip(mid)) {
+      right = mid;
+    } else {
+      left = mid + 1;
+    }
+  }
+  return left;
+}
+let weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let days = 5;
+console.log(shipWithinDays(weights, days));
+
+// Time Complexity: O(n log(sum-max)): Each binary search step runs an O(n) scan across weights.
+// Space Complexity: O(1): Uses only constant extra variables
+
+// ==============================================================================

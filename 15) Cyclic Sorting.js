@@ -63,4 +63,72 @@ function findDisapperaNumbers(nums) {
 let nums = [4, 3, 2, 7, 8, 2, 3, 1];
 console.log(findDisapperaNumbers(nums));
 
+// =========================================================================
+// Q3) Set Mismatch?
+function findErrorNums(nums) {
+  let i = 0;
+  while (i < nums.length) {
+    let correctIdx = nums[i] - 1;
+    if (nums[i] !== nums[correctIdx]) {
+      let temp = nums[i];
+      nums[i] = nums[correctIdx];
+      nums[correctIdx] = temp;
+    } else {
+      i++;
+    }
+  }
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] !== i + 1) {
+      return [nums[i], i + 1];
+    }
+  }
+  return [-1, -1];
+}
+let nums = [1, 2, 2, 4];
+console.log(findErrorNums(nums));
+// ==========================================================================
+// Q4) Find All Duplicates in an Array?
+function findDuplicates(nums) {
+  let i = 0;
+  while (i < nums.length) {
+    let correctIdx = nums[i] - 1;
+    if (nums[i] !== nums[correctIdx]) {
+      let temp = nums[i];
+      nums[i] = nums[correctIdx];
+      nums[correctIdx] = temp;
+    } else {
+      i++;
+    }
+  }
+  let duplicate = [];
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] !== i + 1) {
+      duplicate.push(nums[i]);
+    }
+  }
+  return duplicate;
+}
+let nums = [4, 3, 2, 7, 8, 2, 3, 1];
+console.log(findDuplicates(nums));
+
+// =========================================================================
+// Q5) Find the Duplicate Number?
+function findDuplicate(nums) {
+  let slow = nums[0];
+  let fast = nums[0];
+  do {
+    slow = nums[slow];
+    fast = nums[nums[fast]];
+  } while (slow !== fast);
+
+  slow = nums[0];
+  while (slow !== fast) {
+    slow = nums[slow];
+    fast = nums[fast];
+  }
+  return slow;
+}
+let nums = [1, 3, 4, 2, 2];
+console.log(findDuplicate(nums));
+
 // ==========================================================================
