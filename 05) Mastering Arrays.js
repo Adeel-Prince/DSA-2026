@@ -16,7 +16,7 @@ arr[1] = 20;
 arr[2] = 30;
 arr[7] = 40;
 
-// console.log(arr);
+console.log(arr);
 // Note in JS array are dynamics even that the size is fixed!
 let arr = new Array(3);
 arr[0] = 10;
@@ -41,7 +41,7 @@ for (let i = 0; i < arr.length; i++) {
 }
 console.log(arr);
 
-// sum of n elements in array;
+sum of n elements in array;
 let arr = [10, 20, 30, 40, 50];
 let sum = 0;
 for (let i = 0; i < arr.length; i++) {
@@ -49,6 +49,83 @@ for (let i = 0; i < arr.length; i++) {
 }
 console.log(sum);
 
+// ========================================================
+// Insertion in Array;
+let prompt = require("prompt-sync")();
+let newElem = Number(prompt("Enter your number to insert"));
+let arr = [60,30,10,77,50];
+let position = 2;
+for(let i=arr.length-1; i>=0; i--){
+  if(i>=position){
+    arr[i+1] = arr[i]
+    if(i == position){
+      arr[i] = newElem;
+    };
+  };
+};
+console.log(arr);
+
+// ===================================================
+// Deletion in Array;
+let RemoveElem = Number(prompt("Enter the number to remove"));
+let arr = [60, 30, 10, 77, 50, 211];
+for (let i = RemoveElem; i < arr.length; i++) {
+  arr[i] = arr[i + 1];
+}
+arr.length = arr.length - 1;
+console.log(arr);
+
+// ===================================================
+// Searching in Array;
+let arr = [60, 30, 10, 77, 50, 211];
+let item = 211;
+let index;
+for(let i=0; i<arr.length; i++){
+  if(arr[i] === item){
+    index = i;
+    break;
+  };
+};
+console.log(index);
+console.log(arr.indexOf(item));
+
+// ==================================================
+// Merge two Array;
+let arr1 = [60, 30, 10, 77, 50, 211];
+let arr2 = [22,55,87,5];
+let arr3 = [];
+for(let i=0; i<arr1.length; i++){
+  arr3[i] = arr1[i]
+};
+for(let i=0; i<arr2.length; i++){
+  arr3[arr1.length + i] = arr2[i];
+};
+console.log(arr3);
+
+// =====================================================
+// Merge Two array with while loop
+let arr1 = [60, 30, 10, 77, 50, 211];
+let arr2 = [22, 55, 87, 5];
+let arr3 = [];
+let a1 = 0;
+let a2 = 0;
+let a3 = 0;
+while (a1 < arr1.length && a2 < arr2.length) {
+  if (arr1[a1] < arr2[a2]) {
+    arr3[a3] = arr1[a1];
+    a1++;
+  } else {
+    arr3[a3] = arr2[a2];
+    a2++;
+  }
+  a3++;
+}
+while (a1 < arr1.length) {
+  arr3[a3] = arr1[a1];
+  a1++;
+  a3++;
+}
+console.log(arr3);
 // ===================================================
 // Questions and Problems;
 // Find maximum;
