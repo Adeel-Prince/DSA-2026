@@ -111,7 +111,7 @@ let n = 10;
 process.stdout.write(0 + " " + 1 + " ");
 fiboNaTerms(n - 2, 0, 1);
 
-// Third variant:  sum of n Fibonacci series;
+// // Third variant:  sum of n Fibonacci series;
 function fibonacciSum(n) {
   if (n === 0 || n === 1) return n;
   return fibonacciSum(n - 1) + fibonacciSum(n - 2);
@@ -120,3 +120,91 @@ let n = 6;
 console.log(fibonacciSum(n));
 
 // ===================================================================================
+
+// Reverse array with recursion in Stack;
+function reverseArray(arr, i, j) {
+  // console.log(arr);
+  if (i <= j) {
+    temp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = temp;
+    reverseArray(arr, i + 1, j - 1);
+  }
+}
+let arr = [5, 12, 65, 89, 100, 0];
+let temp;
+reverseArray(arr, 0, arr.length - 1);
+console.log(arr);
+
+// ===============================================================================
+//  Reverse String with recursion in Stack;
+function push(newVal) {
+  arr[currentSize] = newVal;
+  currentSize += 1;
+}
+function pop() {
+  RemovedItmes = arr[currentSize - 1];
+  currentSize -= 1;
+  arr.length = currentSize;
+  return RemovedItmes;
+}
+
+function reverseString(string) {
+  for (let i = 0; i < string.length; i++) {
+    push(string[i]);
+  }
+  for (let i = 0; i < string.length; i++) {
+    // console.log(pop());
+    string[i] = pop();
+    // pop();
+  }
+}
+let arr = [];
+currentSize = arr.length;
+let string = "Adeel";
+string = string.split("");
+reverseString(string);
+console.log(string);
+console.log(string.join(""));
+console.log("strack", arr);
+
+// ================================================================================
+// Stack with Class;
+class Stack {
+  arr = [];
+  currentSize;
+  maxSize;
+  constructor(size) {
+    this.maxSize = size;
+    this.currentSize = this.arr.length;
+  }
+  push(newVal) {
+    if (this.currentSize >= this.maxSize) {
+      alert("stack is over flow");
+    } else {
+      this.arr[this.currentSize] = newVal;
+      this.currentSize++;
+    }
+  }
+  pop() {
+    if (this.currentSize > 0) {
+      this.currentSize--;
+      this.arr.length = this.currentSize;
+    } else {
+      alert("Stack is already empty");
+    }
+  }
+  dispaly() {
+    console.log(this.arr);
+  }
+}
+st = new Stack(5);
+st.push(10);
+st.push(20);
+st.push(30);
+st.dispaly();
+st.pop();
+st.pop();
+st.dispaly();
+
+// ======================================================================================
