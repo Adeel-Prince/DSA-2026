@@ -34,7 +34,7 @@ function Enqueue(newVal) {
   }
 }
 function Dequeue() {
-  if (currentSize > 0) {
+  if (!IsEmpty()) {
     for (let i = 0; i < queue.length; i++) {
       queue[i] = queue[i + 1];
     }
@@ -42,6 +42,27 @@ function Dequeue() {
     queue.length = currentSize;
   } else {
     alert("Queue is alreday empty!");
+  }
+}
+function Front(){
+  if(!IsEmpty()){
+    console.log(queue[0])
+  } else {
+    alert("Queue is empty");
+  }
+}
+function Rear(){
+  if(!IsEmpty()){
+    console.log(queue[currentSize-1])
+  } else{
+    alert("Queue is empty");
+  }
+}
+function IsEmpty(){
+  if(currentSize<=0){
+    return true;
+  } else {
+    return false;
   }
 }
 function Display() {
@@ -57,5 +78,12 @@ Enqueue(30);
 Display();
 Dequeue();
 Display();
-
+Front();
+Rear();
+Dequeue();
+Display();
+Front();
+Rear();
+Dequeue();
+Display();
 // ================================================================================

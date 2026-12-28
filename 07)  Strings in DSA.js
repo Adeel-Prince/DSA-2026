@@ -230,3 +230,27 @@ for (let i = 0; i < S.length; i++) {
 }
 
 // ======================================================================================
+// Q6) Check Strings are Anagram?
+function isAnagram(str1, str2) {
+  if (str1.length !== str2.length) {
+    return false;
+  }
+
+  let objStr1 = {};
+
+  for (let ch of str1) {
+    objStr1[ch] = (objStr1[ch] || 0) + 1;
+  }
+
+  for (let ch of str2) {
+    if (!objStr1[ch]) {
+      return false;
+    }
+    objStr1[ch]--;
+  }
+
+  return true;
+}
+console.log(isAnagram("hello", "ollhe"));
+
+// =================================================================================

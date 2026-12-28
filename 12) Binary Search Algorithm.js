@@ -7,7 +7,7 @@
 // Key requirement: The data must be sorted (or monotonic) before you start.
 
 // Question and Problems;
-// Q1) Find the target number using Binary Search;
+// Q1) Find the target number using Binary Search; Recursive Approach;
 
 let arr = [2, 5, 8, 9, 12, 18, 20, 25, 67, 101, 125];
 let index = binarySearch(arr, 0, arr.length - 1, 18);
@@ -23,5 +23,25 @@ function binarySearch(arr, first, last, target) {
   }
   return -1;
 }
+
+// =======================================================================
+// Q2) Find the target number using Binary Search Ittreative Appraoch;
+let arr = [2, 5, 8, 9, 12, 18, 20, 25, 67, 101, 125];
+let target = 67;
+let first = 0;
+let last = arr.length - 1;
+let position;
+while (first <= last) {
+  let mid = Math.floor((first + last) / 2);
+  if (arr[mid] === target) {
+    position = mid;
+    break;
+  } else if (arr[mid] < target) {
+    first = mid + 1;
+  } else {
+    last = mid - 1;
+  }
+}
+console.log(position);
 
 // ========================================================================
