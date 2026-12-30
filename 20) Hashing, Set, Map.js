@@ -81,7 +81,7 @@ console.log(checkIfPangram(sentence));
 // • Fast Lookups: Most Maps use a hashing mechanism under the hood, providing an average time complexity of \(O(1)\) (constant time) for insertions, deletions, and lookups.
 // • Flexible Types: Unlike standard arrays (which use sequential integer indexes), a Map's keys can be strings, numbers, objects, or other data types depending on the programming language.
 
-// Example Map() and its methods;;
+// Example Map() and its methods;
 let map = new Map();
 
 map.set("name", "Adeel");
